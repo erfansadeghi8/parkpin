@@ -730,10 +730,7 @@ class WidgetSavedCarPageTwo extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {
-                        controller.index.value = 0;
-                        controller.issaveShow.value = false;
-                        controller.routePoints.clear();
-                        controller.markerLocation.value = null;
+                        controller.endParkSession();
                       },
                       child: const Text(
                         'پایان پارک',

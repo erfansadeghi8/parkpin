@@ -211,7 +211,6 @@ class HomeScreenController extends GetxController {
         parkedTimeText.value = newData();
       }
       fetchRoutePoints();
-      // await saveParkSession();
       return;
     }
 
@@ -230,7 +229,6 @@ class HomeScreenController extends GetxController {
     if (parkedTimeText.value.isEmpty) {
       parkedTimeText.value = newData();
     }
-    // await saveParkSession();
   }
 
   double? get distanceToParkedMesters {
@@ -507,9 +505,12 @@ class HomeScreenController extends GetxController {
 }
 
   @override
-  void onClose() {
+  void onClose() async {
     textYadasht.dispose();
     mapController.dispose();
+    if(index == 0) {
+     await clearParkSession();
+    }
     super.onClose();
   }
 }
