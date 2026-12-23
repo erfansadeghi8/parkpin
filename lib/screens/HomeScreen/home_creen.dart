@@ -344,11 +344,9 @@ class WidgetCartSavePark extends StatelessWidget {
             controller.issaveShow.value
                 ? InkWell(
                     onTap: () async {
-
-                    controller.index.value = 1,
-                    await controller.saveParkSession();
-
-                    } 
+                      controller.index.value = 1;
+                      await controller.saveParkSession();
+                    },
                     child: Container(
                       decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 0, 104, 69),
