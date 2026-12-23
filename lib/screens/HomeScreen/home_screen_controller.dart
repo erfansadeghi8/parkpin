@@ -1,7 +1,6 @@
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart';
@@ -211,7 +210,7 @@ class HomeScreenController extends GetxController {
         parkedTimeText.value = newData();
       }
       fetchRoutePoints();
-      await saveParkSession();
+      // await saveParkSession();
       return;
     }
 
@@ -230,7 +229,7 @@ class HomeScreenController extends GetxController {
     if (parkedTimeText.value.isEmpty) {
       parkedTimeText.value = newData();
     }
-    await saveParkSession();
+    // await saveParkSession();
   }
 
   double? get distanceToParkedMesters {
@@ -465,7 +464,46 @@ class HomeScreenController extends GetxController {
   Future<void> clearParkSession() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_parkSessionKey);
+    await clearPhotoCarPin();
+
   }
+
+  Future<void> openExternalNavigationToCar() async {
+  final parked = markerLocation.value;
+  if (parked == null) {
+    Get.snackbar('خطا', 'محل پارک خودرو ثبت نشده است');
+    return;
+  }
+
+  // هم‌زمان مسیر داخلی را هم به‌روز نگه می‌داریم
+  focusOnarkedLoacation();
+  await fetchRoutePoints();
+
+  final origin = currentLocation.value;
+  final Uri googleMapsUrl = Uri.parse(
+    origin != null
+        ? 'https://www.google.com/maps/dir/?api=1'
+            '&origin=${origin.latitude},${origin.longitude}'
+            '&destination=${parked.latitude},${parked.longitude}'
+            '&travelmode=walking'
+        : 'https://www.google.com/maps/dir/?api=1'
+            '&destination=${parked.latitude},${parked.longitude}'
+            '&travelmode=walking',
+  );
+
+  try {
+    final launched = await launchUrl(
+      googleMapsUrl,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!launched) {
+      Get.snackbar('توجه', 'امکان باز کردن اپلیکیشن نقشه وجود ندارد');
+    }
+  } catch (e) {
+    debugPrint('openExternalNavigationToCar error: $e');
+    Get.snackbar('خطا', 'خطا در اجرای مسیریابی خارجی');
+  }
+}
 
   @override
   void onClose() {

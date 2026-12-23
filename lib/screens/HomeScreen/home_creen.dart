@@ -343,7 +343,12 @@ class WidgetCartSavePark extends StatelessWidget {
             const SizedBox(height: 10),
             controller.issaveShow.value
                 ? InkWell(
-                    onTap: () => controller.index.value = 1,
+                    onTap: () async {
+
+                    controller.index.value = 1,
+                    await controller.saveParkSession();
+
+                    } 
                     child: Container(
                       decoration: BoxDecoration(
                         color: const Color.fromARGB(255, 0, 104, 69),
@@ -764,8 +769,7 @@ class WidgetSavedCarPageTwo extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {
-                        controller.focusOnarkedLoacation();
-                        controller.fetchRoutePoints();
+                        controller.openExternalNavigationToCar();
                       },
                       child: Row(
                         children: [
