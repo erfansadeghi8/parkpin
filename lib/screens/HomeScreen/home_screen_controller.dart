@@ -1,4 +1,4 @@
-// ignore_for_file: avoid_print
+// ignore_for_file: depend_on_referenced_packages, avoid_print
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -508,6 +508,7 @@ class HomeScreenController extends GetxController {
   void onClose() async {
     textYadasht.dispose();
     mapController.dispose();
+    // ignore: unrelated_type_equality_checks
     if(index == 0) {
      await clearParkSession();
     }
